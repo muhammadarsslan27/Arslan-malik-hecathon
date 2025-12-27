@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> pakistan's Voting Machine</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            /* background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%); */
+            background-image: url(Army.webp);
+             background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+             background: linear-gradient(135deg, #ebf0ef 0%, #18682c 100%); 
+            /* background: #1b8034; */
+            opacity: 0.7;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            color: #232420;
+            font-family:initial ;
+            font-size:30px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0 20px 0;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        .party1 {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            font-weight: 700;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .party1:nth-child(1) {
+            background: #ff6b6b;
+            color: #fff;
+        }
+
+        .party1:nth-child(2) {
+            background: #1dd1a1;
+            color: #fff;
+        }
+
+        .party1:nth-child(3) {
+            background: #54a0ff;
+            color: #fff;
+        }
+
+        .party1:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px ;
+            font-size: 18px;
+            margin-top :10px ;
+         }
+        
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2> pakistan's Voting Machine</h2>
+        <input type="text" id="cnic" placeholder="Enter your CNIC">
+        <input type="number" id="age" placeholder="Enter your Age">
+        <button class="party1" onclick="vote(0)">PTI</button>
+        <button class="party1" onclick="vote(1)">MQM</button>
+        <button class="party1" onclick="vote(2)">PML</button>
+        <p id="message"></p>
+        <button class="party1" style="background:#333; color:#fff; width:80%; margin-top:20px;"
+            onclick="showResult()">Show Final Result</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        const totalVoters = 5;
+        let parties = [
+            { name: "PTI", votes: 0 },
+            { name: "MQM", votes: 0 },
+            { name: "PML", votes: 0 }
+        ];
+        let votedPeople = [];
+        function vote(index) {
+            let cnic = document.getElementById("cnic").value.trim();
+            let age = document.getElementById("age").value;
+            if (cnic === "" || age === "") {
+                document.getElementById("message").innerText = " Please enter CNIC and Age";
+                document.getElementById("message").style.color = "#e55039";
+                return;
+            }
+            if (age < 18) {
+                document.getElementById("message").innerText = " Not Eligible (18+ only)";
+                document.getElementById("message").style.color = "#e55039";
+                return;
+            }
+            if (votedPeople.includes(cnic)) {
+                document.getElementById("message").innerText = " Double vote not allowed!";
+                document.getElementById("message").style.color = "#e55039";
+                return;
+            }
+            if (votedPeople.length >= totalVoters) {
+                document.getElementById("message").innerText = "Voting closed!";
+                document.getElementById("message").style.color = "#e55039";
+                return;
+            }
+            parties[index].votes++;
+            votedPeople.push(cnic);
+            document.getElementById("message").innerText = " Vote submitted successfully!";
+            document.getElementById("message").style.color = "#1dd1a1";
+        }
+        function showResult() {
+            let output = "";
+            let totalVotes = 0;
+            let winner = parties[0];
+            for (let i = 0; i < parties.length; i++) {
+                output += parties[i].name + " : " + parties[i].votes + " votes<br>";
+                totalVotes += parties[i].votes;
+                if (parties[i].votes > winner.votes) {
+                    winner = parties[i];
+                }
+            }
+            let remaining = totalVoters - totalVotes;
+            output += "<br><b>Total Voters:</b> " + totalVoters;
+            output += "<br><b>Votes Done:</b> " + totalVotes;
+            output += "<br><b>Remaining Voters:</b> " + remaining;
+            output += "<br class='final-winner'><b>Winning Party:</b> " + winner.name + "</br>";
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOW Resume Builder</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#0f172a;
+  color:white;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(15,23,42,.7),rgba(15,23,42,.7)),
+    url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d");
+  background-size:cover;
+  background-position:center;
+  padding:60px 20px;
+}
+
+.hero h1{
+  text-align:center;
+  font-size:48px;
+  font-weight:700;
+}
+
+.hero p{
+  text-align:center;
+  margin-top:10px;
+  color:#cbd5f5;
+}
+
+/* APP */
+.app{
+  max-width:1200px;
+  margin:50px auto;
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(20px);
+  border-radius:20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  overflow:hidden;
+}
+
+/* FORM */
+.form{
+  padding:40px;
+}
+
+.form h2{
+  margin-bottom:20px;
+}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:14px;
+  border:none;
+  border-radius:10px;
+  background:rgba(255,255,255,.2);
+  color:white;
+}
+
+input::placeholder,textarea::placeholder{
+  color:#e5e7eb;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#6366f1,#22d3ee);
+  color:white;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* PREVIEW */
+.preview{
+  background:white;
+  color:#111827;
+  padding:40px;
+}
+
+.resume{
+  animation:fade 0.6s ease;
+}
+
+.resume h1{
+  font-size:32px;
+}
+
+.contact{
+  color:#6b7280;
+  margin-bottom:20px;
+}
+
+.section-title{
+  margin-top:20px;
+  font-weight:700;
+  color:#4f46e5;
+}
+
+ul{
+  padding-left:20px;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .app{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Build a Resume That Gets You Hired</h1>
+  <p>Modern • Attractive • Professional</p>
+
+  <div class="app">
+
+    <!-- FORM -->
+    <div class="form">
+      <h2>Your Details</h2>
+      <input id="name" placeholder="Full Name">
+      <input id="email" placeholder="Email">
+      <input id="phone" placeholder="Phone">
+      <input id="address" placeholder="Location">
+      <textarea id="summary" placeholder="Professional Summary"></textarea>
+      <textarea id="skills" placeholder="Skills (comma separated)"></textarea>
+      <textarea id="education" placeholder="Education"></textarea>
+      <textarea id="experience" placeholder="Experience"></textarea>
+      <button onclick="generate()">Generate Resume</button>
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="preview">
+      <div class="resume">
+        <h1 id="rName">Your Name</h1>
+        <div class="contact" id="rContact">Email | Phone | Location</div>
+
+        <div class="section-title">Summary</div>
+        <p id="rSummary"></p>
+
+        <div class="section-title">Skills</div>
+        <ul id="rSkills"></ul>
+
+        <div class="section-title">Education</div>
+        <p id="rEducation"></p>
+
+        <div class="section-title">Experience</div>
+        <p id="rExperience"></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function generate(){
+  let name=nameInput();
+  let email=emailInput();
+  let phone=phoneInput();
+  let address=addressInput();
+  let summary=summaryInput();
+  let skills=skillsInput();
+  let education=educationInput();
+  let experience=experienceInput();
+
+  if(!name||!email||!phone||!address||!summary||!skills||!education||!experience){
+    alert("Please fill all fields");
+    return;
+  }
+
+  document.getElementById("rName").innerText=name;
+  document.getElementById("rContact").innerText=email+" | "+phone+" | "+address;
+  document.getElementById("rSummary").innerText=summary;
+  document.getElementById("rEducation").innerText=education;
+  document.getElementById("rExperience").innerText=experience;
+
+  let list="";
+  let arr=skills.split(",");
+  for(let i=0;i<arr.length;i++){
+    list+="<li>"+arr[i].trim()+"</li>";
+  }
+  document.getElementById("rSkills").innerHTML=list;
+}
+
+function nameInput(){return document.getElementById("name").value;}
+function emailInput(){return document.getElementById("email").value;}
+function phoneInput(){return document.getElementById("phone").value;}
+function addressInput(){return document.getElementById("address").value;}
+function summaryInput(){return document.getElementById("summary").value;}
+function skillsInput(){return document.getElementById("skills").value;}
+function educationInput(){return document.getElementById("education").value;}
+function experienceInput(){return document.getElementById("experience").value;}
+</script>
+
+</body>
+</html>
